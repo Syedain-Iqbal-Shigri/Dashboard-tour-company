@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TourMaster — Admin Dashboard</title>
+  <!--
+    This is the HTML skeleton for a high-end tour company admin dashboard.
+    - Keep classes semantic and utility-friendly so CSS (Tailwind, BEM, or custom) can be applied later.
+    - JavaScript hooks use data-* attributes and clear IDs.
+    - Accessibility (aria-*) included where appropriate.
+
+    Next steps: create CSS file and JavaScript file to style and add interactivity.
+  -->
+
+  <!-- Placeholder for future CSS -->
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./script.js">
+
+  <!-- Icons (inline SVGs in markup, or later replace with an icon sprite) -->
+  <style>
+    /* Minimal fallback font stack to keep layout stable without CSS file. Remove if you will include custom fonts in CSS. */
+    html { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="brand">
+        <a href="#" class="brand-link" aria-label="TourMaster Admin Home">
+          <!-- lightweight SVG logo placeholder -->
+          <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+            <path d="M4 15c4-6 8-6 12 0" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+          </svg>
+          <span class="brand-text">TourMaster</span>
+        </a>
+      </div>
+
+      <nav class="nav" role="navigation">
+        <ul>
+          <li class="nav-item active"><a href="#dashboard" data-nav-target="dashboard">Dashboard</a></li>
+          <li class="nav-item"><a href="#bookings" data-nav-target="bookings">Bookings</a></li>
+          <li class="nav-item"><a href="#tours" data-nav-target="tours">Tours</a></li>
+          <li class="nav-item"><a href="#customers" data-nav-target="customers">Customers</a></li>
+          <li class="nav-item"><a href="#reports" data-nav-target="reports">Reports</a></li>
+          <li class="nav-item"><a href="#marketing" data-nav-target="marketing">Marketing</a></li>
+          <li class="nav-item"><a href="#settings" data-nav-target="settings">Settings</a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="collapseBtn" aria-pressed="false" title="Collapse sidebar">⯈</button>
+      </div>
+    </aside>
+
+    <!-- MAIN AREA -->
+    <div class="main-area">
+
+      <!-- TOPBAR / HEADER -->
+      <header class="topbar" role="banner">
+        <div class="topbar-left">
+          <button id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false">☰</button>
+          <form class="search" role="search" aria-label="Search bookings and tours">
+            <input id="searchInput" type="search" placeholder="Search bookings, destinations, customers..." />
+            <button type="submit" aria-label="Search">🔍</button>
+          </form>
+        </div>
+
+        <div class="topbar-right">
+          <div class="topbar-controls">
+            <button class="btn icon" title="Notifications" aria-label="Notifications" id="notifBtn">
+              🔔<span class="badge" aria-hidden="true">3</span>
+            </button>
+
+            <div class="profile dropdown" id="profileMenu">
+              <button class="profile-btn" aria-haspopup="true" aria-expanded="false">
+                <img src="https://via.placeholder.com/34" alt="Admin avatar" />
+                <span class="profile-name">Admin</span>
+                ▾
+              </button>
+              <ul class="dropdown-menu" role="menu" aria-label="User menu">
+                <li role="menuitem"><a href="#profile">Profile</a></li>
+                <li role="menuitem"><a href="#account">Account</a></li>
+                <li role="menuitem"><a href="#logout">Sign out</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- PAGE CONTENT -->
+      <main id="dashboard" class="content" role="main">
+
+        <!-- DASHBOARD HEADER / HERO -->
+        <section class="hero">
+          <div class="hero-left">
+            <h1 class="page-title">Overview</h1>
+            <p class="muted">A snapshot of bookings, revenue, and active tours.</p>
+          </div>
+
+          <div class="hero-actions">
+            <div class="date-range" id="dateRange">
+              <label for="rangeSelect" class="sr-only">Date range</label>
+              <select id="rangeSelect" aria-label="Select date range">
+                <option value="7">Last 7 days</option>
+                <option value="30">Last 30 days</option>
+                <option value="90">Last 90 days</option>
+                <option value="365">Last year</option>
+              </select>
+            </div>
+            <button class="btn primary" id="newBookingBtn">+ New Booking</button>
+          </div>
+        </section>
+
+        <!-- METRICS CARDS -->
+        <section class="metrics" aria-label="Key metrics">
+          <div class="card metric" data-metric="revenue">
+            <div class="card-body">
+              <div class="card-title">Revenue</div>
+              <div class="card-value" id="metricRevenue">$0</div>
+              <div class="card-meta">Compared to last period <span class="delta positive">+12%</span></div>
+            </div>
+          </div>
+
+          <div class="card metric" data-metric="bookings">
+            <div class="card-body">
+              <div class="card-title">Bookings</div>
+              <div class="card-value" id="metricBookings">0</div>
+              <div class="card-meta">Active trips <strong id="activeTrips">0</strong></div>
+            </div>
+          </div>
+
+          <div class="card metric" data-metric="occupancy">
+            <div class="card-body">
+              <div class="card-title">Occupancy</div>
+              <div class="card-value" id="metricOccupancy">0%</div>
+              <div class="card-meta">Avg. rating <strong id="avgRating">0.0</strong></div>
+            </div>
+          </div>
+
+          <div class="card metric" data-metric="netPromoter">
+            <div class="card-body">
+              <div class="card-title">NPS</div>
+              <div class="card-value" id="metricNps">0</div>
+              <div class="card-meta">Feedback score</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- LAYOUT GRID: CHARTS, MAPS, BOOKINGS TABLE -->
+        <section class="grid">
+
+          <!-- LEFT COLUMN -->
+          <div class="col col-left">
+
+            <div class="card large" id="bookingsCard">
+              <div class="card-header">
+                <h2>Recent Bookings</h2>
+                <div class="card-actions">
+                  <button class="btn" aria-controls="bookingsTable">Export</button>
+                  <button class="btn ghost" id="filterBookings">Filter</button>
+                </div>
+              </div>
+
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table class="table" id="bookingsTable" aria-label="Recent bookings">
+                    <thead>
+                      <tr>
+                        <th>Booking ID</th>
+                        <th>Customer</th>
+                        <th>Tour</th>
+                        <th>Depart</th>
+                        <th>Status</th>
+                        <th class="numeric">Amount</th>
+                        <th class="actions">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <!-- SAMPLE ROW (will be generated by JS) -->
+                      <tr>
+                        <td>#BK-0001</td>
+                        <td>Jane Doe</td>
+                        <td>Karakoram Peaks — 7 days</td>
+                        <td>2026-03-12</td>
+                        <td><span class="pill success">Confirmed</span></td>
+                        <td class="numeric">$1,200</td>
+                        <td class="actions">
+                          <button class="btn sm" data-action="view">View</button>
+                          <button class="btn sm ghost" data-action="edit">Edit</button>
+                        </td>
+                      </tr>
+
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="card-footer">
+                  <a href="#bookings" class="link">View all bookings</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="card medium" id="activityCard">
+              <div class="card-header"><h3>Activity</h3></div>
+              <div class="card-body">
+                <ul class="activity-list" id="activityList">
+                  <li><strong>John</strong> updated the <em>Everest Basecamp</em> tour. <span class="muted">2h ago</span></li>
+                  <li><strong>System</strong> processed payout for <strong>Tour ID #T-093</strong>. <span class="muted">4h ago</span></li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- RIGHT COLUMN -->
+          <div class="col col-right">
+
+            <div class="card chart" id="overviewChart">
+              <div class="card-header"><h3>Revenue & Bookings</h3></div>
+              <div class="card-body">
+                <!-- Chart placeholder: JS will render a chart into this canvas / mount point -->
+                <div id="chartRoot" aria-hidden="true">
+                  <canvas id="revenueChart" width="400" height="200"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <div class="card map" id="mapCard">
+              <div class="card-header"><h3>Active Tours Map</h3></div>
+              <div class="card-body">
+                <!-- Map placeholder, attach Leaflet / Mapbox later via JS -->
+                <div id="mapPlaceholder" role="img" aria-label="Map of active tours">Map will appear here</div>
+              </div>
+            </div>
+
+            <div class="card small" id="notificationsCard">
+              <div class="card-header"><h3>Notifications</h3></div>
+              <div class="card-body">
+                <ul class="notification-list">
+                  <li>Low availability on <strong>Everest Basecamp — Sep 2026</strong></li>
+                  <li>New review from <strong>Emma</strong> — 5 stars</li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- FOOTER ACTIONS / QUICK SETTINGS -->
+        <section class="quick-settings">
+          <div class="card slim">
+            <div class="card-body">
+              <label>
+                <input type="checkbox" id="maintenanceMode" /> Enable maintenance mode
+              </label>
+
+              <div class="spacer"></div>
+
+              <button class="btn danger" id="flushCache">Flush cache</button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- OPTIONAL RIGHT-SIDE PANEL (for details, edit, or quick-create) -->
+      <aside class="inspector" id="inspector" aria-hidden="true">
+        <div class="inspector-header">
+          <h3>Details</h3>
+          <button class="close" aria-label="Close inspector">✕</button>
+        </div>
+        <div class="inspector-body">
+          <!-- Content will be injected by JS -->
+          <p class="muted">Select a booking or tour to see details here.</p>
+        </div>
+      </aside>
+
+    </div> <!-- end main-area -->
+
+  </div> <!-- end app -->
+
+  <!-- Placeholders for future JS -->
+  <script src="./vendor/chart.min.js" defer></script>
+  <script src="./app.js" defer></script>
+
+  <!-- Accessibility helpers -->
+  <noscript>
+    <div class="no-js-warning">This dashboard requires JavaScript to be fully interactive. Please enable JavaScript.</div>
+  </noscript>
+
+  <!-- Useful notes for the next steps (CSS & JS):
+       - CSS should implement a responsive 12-column grid for .grid and .metrics sections.
+       - Provide collapse behaviour for .sidebar and #mobileMenuBtn via JS.
+       - Charts use <canvas id="revenueChart"> and will be populated by Chart.js or Recharts.
+       - Map mounts to #mapPlaceholder (Leaflet or Mapbox).
+       - Table rows will be injected dynamically; use data-booking-id attributes for actions.
+  -->
+</body>
+</html>

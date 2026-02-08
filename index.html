@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Billionaire Tours — Admin Dashboard</title>
+  <meta name="description" content="High-end responsive admin dashboard for a luxury tour company" />
+
+  <!-- Inter font for crisp professional typography -->
+  <link href="./style.css" rel="stylesheet">
+
+  <script src="./view.js"></script>
+
+  <!-- Link to external stylesheet (will provide next) -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Icons: inline SVGs are used in the markup for clarity and self-containment -->
+
+  <!-- App script (will provide next) -->
+  <script defer src="app.js"></script>
+</head>
+<body class="theme-light" data-theme="light">
+  <!-- Top-level app wrapper -->
+  <div id="app" class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="brand">
+        <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle sidebar" title="Toggle sidebar"> 
+          <!-- hamburger icon -->
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 6h18v2H3zM3 11h18v2H3zM3 16h18v2H3z"/></svg>
+        </button>
+        <a href="#" class="brand-link" aria-label="Billionaire Tours dashboard">
+          <div class="brand-logo" aria-hidden="true">
+            <!-- elegant monogram SVG -->
+            <svg width="36" height="36" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" stroke="currentColor" stroke-width="2" fill="none"/><text x="50" y="58" font-family="Inter, sans-serif" font-weight="700" font-size="42" text-anchor="middle" fill="currentColor">EPS</text></svg>
+          </div>
+          <span class="brand-text">Excle Public School</span>
+        </a>
+      </div>
+
+      <nav class="nav" role="navigation">
+        <ul class="nav-list">
+          <li><a href="#dashboard" class="nav-link active"><span class="nav-icon">🏠</span><span class="nav-text">Dashboard</span></a></li>
+          <li><a href="#tours" class="nav-link"><span class="nav-icon">🗺️</span><span class="nav-text">Tours</span></a></li>
+          <li><a href="#bookings" class="nav-link"><span class="nav-icon">💼</span><span class="nav-text">Bookings</span></a></li>
+          <li><a href="#customers" class="nav-link"><span class="nav-icon">👥</span><span class="nav-text">Customers</span></a></li>
+          <li><a href="#reports" class="nav-link"><span class="nav-icon">📈</span><span class="nav-text">Reports</span></a></li>
+          <li><a href="#settings" class="nav-link"><span class="nav-icon">⚙️</span><span class="nav-text">Settings</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button id="theme-toggle" class="theme-toggle" aria-pressed="false" title="Toggle dark / light">
+          <span class="sr-only">Toggle theme</span>
+          <svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v1a1 1 0 0 1-2 0V4a1 1 0 0 1 1-1zm6.36 2.64a1 1 0 0 1 1.41 0l.71.71a1 1 0 0 1-1.41 1.41l-.71-.71a1 1 0 0 1 0-1.41zM21 11a1 1 0 0 1 1 1h1a1 1 0 0 1 0 2h-1a1 1 0 0 1-1-1 1 1 0 0 1 1-1zM12 19a1 1 0 0 1 1 1v1a1 1 0 0 1-2 0v-1a1 1 0 0 1 1-1zm-7.36-1.36a1 1 0 0 1 0 1.41l-.71.71a1 1 0 0 1-1.41-1.41l.71-.71a1 1 0 0 1 1.41 0zM3 11a1 1 0 0 1 1-1H3a1 1 0 0 1 0-2h1a1 1 0 0 1 1 1 1 1 0 0 1-1 1z"/></svg>
+        </button>
+
+        <div class="user-row" role="group" aria-label="User">
+          <img alt="Admin avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'><rect width='100%' height='100%' fill='%23E5E7EB'/><text x='50%' y='55%' font-family='Inter' font-size='18' text-anchor='middle' fill='%23333'>A</text></svg>" class="avatar">
+          <div class="user-meta">
+            <div class="user-name">Admin</div>
+            <div class="user-role">Super Admin</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="main" id="main" role="main">
+
+      <!-- TOP BAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 class="page-title">Dashboard</h1>
+          <div class="breadcrumbs">Overview</div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="search">
+            <label class="sr-only" for="search-input">Search bookings, customers, tours</label>
+            <input id="search-input" class="search-input" type="search" placeholder="Search bookings, customers, tours" aria-label="Search">
+          </div>
+
+          <div class="top-actions">
+            <button class="icon-btn" id="notifications-btn" aria-label="Notifications" title="Notifications">
+              🔔
+              <span class="badge" aria-hidden="true">3</span>
+            </button>
+
+            <div class="profile-dropdown">
+              <button id="profile-btn" class="profile-btn" aria-haspopup="true" aria-expanded="false">
+                <img alt="Admin avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='36' height='36'><rect width='100%' height='100%' fill='%23E5E7EB'/><text x='50%' y='55%' font-family='Inter' font-size='16' text-anchor='middle' fill='%23333'>A</text></svg>" class="avatar-small">
+                <span class="profile-name">Admin</span>
+                <svg width="12" height="12" viewBox="0 0 24 24"><path fill="currentColor" d="M7 10l5 5 5-5z"/></svg>
+              </button>
+              <div class="profile-menu" role="menu" aria-hidden="true">
+                <a href="#profile" role="menuitem">Profile</a>
+                <a href="#settings" role="menuitem">Settings</a>
+                <a href="#logout" role="menuitem">Sign out</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- DASHBOARD GRID (draggable) -->
+      <section class="dashboard-grid" id="dashboard-grid" aria-label="Key metrics and widgets">
+
+        <!-- Metric cards (draggable) -->
+        <div class="widgets" id="widgets" data-draggable-container>
+
+          <section class="widget card draggable" data-widget-id="kpi-total-tours" draggable="true">
+            <header class="widget-header">
+              <h2 class="widget-title">Total Tours</h2>
+              <div class="widget-actions">
+                <button class="widget-more" aria-label="More">⋯</button>
+              </div>
+            </header>
+            <div class="widget-body">
+              <div class="kpi">128</div>
+              <div class="kpi-sub">Active • Updated 1h ago</div>
+            </div>
+          </section>
+
+          <section class="widget card draggable" data-widget-id="kpi-bookings" draggable="true">
+            <header class="widget-header"><h2 class="widget-title">Bookings</h2></header>
+            <div class="widget-body">
+              <div class="kpi">1,248</div>
+              <div class="kpi-sub">This month</div>
+            </div>
+          </section>
+
+          <section class="widget card draggable" data-widget-id="kpi-revenue" draggable="true">
+            <header class="widget-header"><h2 class="widget-title">Revenue</h2></header>
+            <div class="widget-body">
+              <div class="kpi">$1,245,900</div>
+              <div class="kpi-sub">YTD</div>
+            </div>
+          </section>
+
+          <section class="widget card draggable" data-widget-id="kpi-customers" draggable="true">
+            <header class="widget-header"><h2 class="widget-title">Customers</h2></header>
+            <div class="widget-body">
+              <div class="kpi">5,210</div>
+              <div class="kpi-sub">Active</div>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Charts row -->
+        <div class="charts-row">
+
+          <section class="widget card widget-chart" id="revenue-widget">
+            <header class="widget-header"><h2 class="widget-title">Revenue (12 months)</h2></header>
+            <div class="widget-body">
+              <canvas id="revenueChart" width="600" height="260" aria-label="Revenue chart" role="img"></canvas>
+            </div>
+          </section>
+
+          <section class="widget card widget-chart" id="bookings-widget">
+            <header class="widget-header"><h2 class="widget-title">Bookings (by source)</h2></header>
+            <div class="widget-body">
+              <canvas id="bookingsChart" width="420" height="260" aria-label="Bookings chart" role="img"></canvas>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Recent bookings table -->
+        <section class="widget card widget-table" id="recent-bookings">
+          <header class="widget-header"><h2 class="widget-title">Recent Bookings</h2></header>
+          <div class="widget-body table-responsive">
+            <table class="table" aria-describedby="recent-bookings">
+              <thead>
+                <tr>
+                  <th scope="col">Booking</th>
+                  <th scope="col">Customer</th>
+                  <th scope="col">Tour</th>
+                  <th scope="col">Date</th>
+                  <th scope="col">Guests</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>#BT-01024</td>
+                  <td>Alexander V</td>
+                  <td>Private Karakoram Expedition</td>
+                  <td>2026-02-08</td>
+                  <td>6</td>
+                  <td><span class="pill pill-success">Confirmed</span></td>
+                </tr>
+                <tr>
+                  <td>#BT-01023</td>
+                  <td>Madeline P</td>
+                  <td>Hunza Luxury Retreat</td>
+                  <td>2026-02-14</td>
+                  <td>2</td>
+                  <td><span class="pill pill-warning">Pending</span></td>
+                </tr>
+                <tr>
+                  <td>#BT-01022</td>
+                  <td>Omar S</td>
+                  <td>Skardu Photographic Tour</td>
+                  <td>2026-03-03</td>
+                  <td>4</td>
+                  <td><span class="pill pill-danger">Cancelled</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="footer">
+        <div>© <span id="year">2026</span> Billionaire Tours — All rights reserved.</div>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- Screen-reader only helper -->
+  <style>
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  </style>
+
+  <!-- NOTE: No inline behaviour here — app.js will handle interactions: sidebar collapse, theme toggle, drag-drop, charts, profiles, table sorting, etc. -->
+</body>
+</html>

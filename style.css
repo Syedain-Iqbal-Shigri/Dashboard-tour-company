@@ -1,0 +1,180 @@
+/* -----------------------------
+   Billionaire Tours Admin Dashboard CSS
+   High-end modern UI/UX
+   Author: Senior Designer
+----------------------------- */
+
+/* -----------------------------
+   Root & Variables
+----------------------------- */
+:root {
+    --font-family: 'Inter', sans-serif;
+
+    --color-bg-light: #f5f7fb;
+    --color-bg-dark: #1f2937;
+    --color-sidebar-bg: #111827;
+    --color-main-bg: #f5f7fb;
+    --color-card-bg: #ffffff;
+    --color-card-dark-bg: #1f2937;
+
+    --color-text: #1f2937;
+    --color-text-light: #f9fafb;
+    --color-accent: #2563eb;
+    --color-accent-alt: #f59e0b;
+
+    --transition-fast: 0.3s ease;
+    --radius-card: 16px;
+    --shadow-card: 0 8px 20px rgba(0,0,0,0.06);
+
+    --sidebar-width: 260px;
+    --sidebar-collapsed-width: 60px;
+}
+
+/* Dark mode */
+[data-theme="dark"] {
+    --color-main-bg: #121827;
+    --color-card-bg: #1f2937;
+    --color-text: #f9fafb;
+    --color-accent: #f59e0b;
+    --color-accent-alt: #2563eb;
+}
+
+/* -----------------------------
+   Global Styles
+----------------------------- */
+* { box-sizing: border-box; margin:0; padding:0; }
+body {
+    font-family: var(--font-family);
+    background-color: var(--color-main-bg);
+    color: var(--color-text);
+    display: flex;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; background: none; border: none; }
+
+/* -----------------------------
+   Sidebar
+----------------------------- */
+.sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--color-sidebar-bg);
+    color: var(--color-text-light);
+    display: flex;
+    flex-direction: column;
+    transition: width var(--transition-fast);
+    flex-shrink: 0;
+    position: relative;
+}
+.sidebar.collapsed { width: var(--sidebar-collapsed-width); }
+
+.sidebar .brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0;
+}
+.brand-link { display: flex; align-items: center; gap: 10px; }
+.brand-logo svg { width: 36px; height:36px; color: var(--color-accent); }
+.brand-text { font-weight: 700; font-size: 1.2rem; white-space: nowrap; }
+
+.nav { margin-top: 30px; flex: 1; }
+.nav-list { list-style: none; }
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 24px;
+    font-weight: 500;
+    border-radius: 12px;
+    transition: background var(--transition-fast);
+}
+.nav-link:hover, .nav-link.active { background-color: rgba(255,255,255,0.05); }
+.nav-icon { font-size: 1.2rem; }
+.nav-text { white-space: nowrap; }
+
+.sidebar-bottom {
+    padding: 15px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.theme-toggle svg { fill: var(--color-accent); }
+.user-row { display: flex; align-items: center; gap: 10px; }
+.user-row .avatar { border-radius: 50%; width: 40px; height: 40px; }
+.user-meta .user-name { font-weight: 600; }
+.user-meta .user-role { font-size: 0.85rem; color: rgba(255,255,255,0.7); }
+
+/* -----------------------------
+   Main content
+----------------------------- */
+.main { flex: 1; display: flex; flex-direction: column; padding: 20px 30px; }
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+.page-title { font-size: 1.8rem; font-weight: 700; }
+.breadcrumbs { font-size: 0.9rem; color: gray; }
+.search-input {
+    padding: 10px 15px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    width: 250px;
+    transition: border var(--transition-fast);
+}
+.search-input:focus { border-color: var(--color-accent); outline: none; }
+
+.top-actions { display: flex; gap: 15px; align-items: center; }
+.icon-btn { position: relative; font-size: 1.2rem; padding: 6px; }
+.icon-btn .badge {
+    position: absolute; top: -2px; right: -2px;
+    background-color: var(--color-accent); color: #fff;
+    border-radius: 50%; font-size: 0.65rem; padding: 2px 4px;
+}
+.profile-btn { display: flex; align-items: center; gap: 5px; }
+.avatar-small { width: 32px; height: 32px; border-radius: 50%; }
+.profile-menu { position: absolute; top: 48px; right: 0; display: none; flex-direction: column; background: var(--color-card-bg); box-shadow: var(--shadow-card); border-radius: 12px; overflow: hidden; }
+.profile-menu a { padding: 10px 15px; white-space: nowrap; }
+.profile-menu a:hover { background-color: rgba(0,0,0,0.05); }
+
+/* -----------------------------
+   Widgets / Cards
+----------------------------- */
+.dashboard-grid { display: flex; flex-direction: column; gap: 25px; }
+.widgets { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+.card { background-color: var(--color-card-bg); border-radius: var(--radius-card); box-shadow: var(--shadow-card); padding: 20px; transition: transform var(--transition-fast), box-shadow var(--transition-fast); }
+.card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,0.1); }
+.widget-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.widget-title { font-weight: 600; font-size: 1.1rem; }
+.kpi { font-size: 2rem; font-weight: 700; color: var(--color-accent); }
+.kpi-sub { font-size: 0.85rem; color: gray; margin-top: 4px; }
+
+.charts-row { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+.widget-chart canvas { width: 100% !important; height: 260px !important; }
+
+/* Table */
+.table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.table th, .table td { padding: 12px 15px; text-align: left; }
+.table th { background-color: var(--color-sidebar-bg); color: var(--color-text-light); font-weight: 600; }
+.table tbody tr { background-color: var(--color-card-bg); border-bottom: 1px solid #e5e7eb; }
+.table tbody tr:hover { background-color: rgba(37,99,235,0.05); }
+.pill { padding: 4px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; display: inline-block; }
+.pill-success { background-color: #34d399; color: #fff; }
+.pill-warning { background-color: #fbbf24; color: #fff; }
+.pill-danger { background-color: #f87171; color: #fff; }
+
+/* Footer */
+.footer { text-align: center; padding: 15px 0; font-size: 0.8rem; color: gray; margin-top: 40px; }
+
+/* -----------------------------
+   Responsive
+----------------------------- */
+@media (max-width: 1024px) { .charts-row { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .sidebar { width: var(--sidebar-collapsed-width); } .sidebar .brand-text, .nav-text { display: none; } }
+@media (max-width: 600px) { .widgets { grid-template-columns: 1fr; } .topbar { flex-direction: column; align-items: flex-start; } }
